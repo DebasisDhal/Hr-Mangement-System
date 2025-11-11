@@ -1,0 +1,41 @@
+<div class="dashboard-container">
+  <h2 class="page-title">📊 Company Dashboard Overview</h2>
+
+  <div class="summary-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Count</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Total Employees</td>
+          <td>{{ metrics.totalEmployees }}</td>
+          <td><button (click)="refreshDashboard()">🔄 Refresh</button></td>
+        </tr>
+        <tr>
+          <td>Total Applicants</td>
+          <td>{{ metrics.totalApplicants }}</td>
+          <td><button (click)="refreshDashboard()">🔄 Refresh</button></td>
+        </tr>
+        <tr>
+          <td>Department Count</td>
+          <td>{{ metrics.departmentCount }}</td>
+          <td><button (click)="refreshDashboard()">🔄 Refresh</button></td>
+        </tr>
+        <tr>
+          <td>Active Job Roles</td>
+          <td>{{ metrics.activeJobRoles }}</td>
+          <td><button (click)="refreshDashboard()">🔄 Refresh</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <!-- <p>📅 Data last updated: {{ today | date:'medium' }}</p> -->
+  </div>
+</div>

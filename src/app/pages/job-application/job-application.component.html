@@ -1,0 +1,57 @@
+<<div class="job-container">
+  <h2>💼 Job Applications</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label>
+      Role:
+      <select [(ngModel)]="selectedRole">
+        <option value="">All</option>
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+    </label>
+
+    <label>
+      Status:
+      <select [(ngModel)]="selectedStatus">
+        <option value="">All</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Table -->
+  <table class="app-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Applied Role</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of filteredApplicants()">
+        <td>{{ a.id }}</td>
+        <td>{{ a.name }}</td>
+        <td>{{ a.appliedRole }}</td>
+        <td>
+          <span class="status" [ngClass]="a.status.toLowerCase()">
+            {{ a.status }}
+          </span>
+        </td>
+        <td>
+          <select [(ngModel)]="a.status">
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="filteredApplicants().length === 0" class="no-data">
+    No applicants found.
+  </p>
+</div>
+>

@@ -1,0 +1,51 @@
+{
+  "employees": [
+    {
+      "id": "1",
+      "name": "Amit",
+      "role": "Frontend Developer",
+      "department": "Engineerin",
+      "status": "Inactive"
+    },
+    {
+      "id": "2",
+      "name": "Priya",
+      "role": "Backend Developer",
+      "department": "Engineering",
+      "status": "Active"
+    },
+    {
+      "id": "3",
+      "name": "Kiran",
+      "role": "HR Executive",
+      "department": "HR",
+      "status": "Active"
+    }
+  ],
+  "applicants": [
+    {
+      "id": "1",
+      "name": "Rahul",
+      "appliedRole": "Frontend Developer"
+    },
+    {
+      "id": "2",
+      "name": "Sneha",
+      "appliedRole": "Tester"
+    }
+  ],
+  "departments": [
+    {
+      "id": "1",
+      "name": "Engineering"
+    },
+    {
+      "id": "2",
+      "name": "HR"
+    },
+    {
+      "id": "3",
+      "name": "Marketing"
+    }
+  ]
+}

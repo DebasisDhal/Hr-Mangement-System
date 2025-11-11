@@ -1,0 +1,76 @@
+.dashboard-container {
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #222;
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1e40af;
+  }
+
+  .summary-table {
+    display: flex;
+    justify-content: center;
+
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      background: #f9fafb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+
+      th, td {
+        padding: 15px 20px;
+        text-align: left;
+      }
+
+      thead {
+        background: #1e3a8a;
+        color: #fff;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #eef2ff;
+      }
+
+      tbody tr:hover {
+        background: #e0e7ff;
+        transition: 0.3s;
+      }
+
+      button {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+          background-color: #1d4ed8;
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  .note {
+    margin-top: 20px;
+    text-align: right;
+    font-size: 13px;
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-table table {
+    width: 100%;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,41 @@
+<div class="employee-container">
+  <h2>Employee Management</h2>
+
+  <form (ngSubmit)="addEmployee()" class="employee-form">
+    <input type="text" placeholder="Name" [(ngModel)]="newEmployee.name" name="name" required />
+    <input type="text" placeholder="Role" [(ngModel)]="newEmployee.role" name="role" required />
+    <input type="text" placeholder="Department" [(ngModel)]="newEmployee.department" name="department" required />
+    <select [(ngModel)]="newEmployee.status" name="status" required>
+      <option value="">Select Status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+
+    <button type="submit">{{ editMode ? 'Update' : 'Add' }} Employee</button>
+    <button type="button" (click)="cancelEdit()" *ngIf="editMode">Cancel</button>
+  </form>
+
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Department</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.role }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.status }}</td>
+        <td>
+          <button (click)="editEmployee(emp)">Edit</button>
+          <button (click)="deleteEmployee(emp.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

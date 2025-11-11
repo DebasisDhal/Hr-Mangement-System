@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <div class="logo">🏢 HR Dashboard</div>
+  <ul class="nav-links">
+    <li><a href="/dashboard" routerLinkActive="active" >Dashboard</a></li>
+    <li><a href="/employees">Employees</a></li>
+    <li><a href="/applicant" routerLinkActive="active">Applicants</a></li>
+    <li><a routerLink="/departments" routerLinkActive="active">Departments</a></li>
+    <li><a routerLink="/login" routerLinkActive="active">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

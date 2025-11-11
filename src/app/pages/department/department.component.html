@@ -1,0 +1,52 @@
+<div class="dept-container">
+  <h2>🏢 Department Management</h2>
+
+  <!-- Add Department -->
+  <div class="add-dept">
+    <input
+      type="text"
+      [(ngModel)]="newDeptName"
+      placeholder="Enter department name"
+    />
+    <button (click)="addDepartment()">Add Department</button>
+  </div>
+
+  <!-- Table -->
+  <table class="dept-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Department Name</th>
+        <th>Employee Count</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let dept of departments">
+        <td>{{ dept.id }}</td>
+
+        <!-- Edit Mode -->
+        <td *ngIf="editMode && editDept?.id === dept.id">
+          <input [(ngModel)]="editDept.name" />
+        </td>
+        <td *ngIf="!editMode || editDept?.id !== dept.id">
+          {{ dept.name }}
+        </td>
+
+        <td>{{ getEmployeeCount(dept.id) }}</td>
+        <td>
+          <ng-container *ngIf="editMode && editDept?.id === dept.id; else normalBtns">
+            <button class="save-btn" (click)="saveDepartment()">💾 Save</button>
+            <button class="cancel-btn" (click)="cancelEdit()">✖ Cancel</button>
+          </ng-container>
+          <ng-template #normalBtns>
+            <button class="edit-btn" (click)="editDepartment(dept)">✏ Edit</button>
+            <button class="delete-btn" (click)="deleteDepartment(dept.id)">🗑 Delete</button>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="departments.length === 0" class="no-data">No departments found.</p>
+</div>
